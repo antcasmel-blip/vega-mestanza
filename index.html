@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0f3d2e"/>
+  <title>Protejamos la Vega de Mestanza</title>
+  <style>
+    :root {
+      --bg: #0b2a20;
+      --card: rgba(255,255,255,.92);
+      --text: #102018;
+      --muted: rgba(16,32,24,.72);
+      --green: #1b6b45;
+      --green2:#0f4d33;
+      --blue:#1b5bbf;
+      --shadow: 0 12px 30px rgba(0,0,0,.28);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: white;
+      background: var(--bg);
+      min-height: 100vh;
+    }
+    .hero {
+      position: relative;
+      min-height: 58vh;
+      display: grid;
+      place-items: end center;
+      padding: 18px 16px 22px;
+      background:
+        linear-gradient(to bottom, rgba(11,42,32,.05), rgba(11,42,32,.55), rgba(11,42,32,.90)),
+        url('vega_mestanza.png');
+      background-size: cover;
+      background-position: center;
+    }
+    .title {
+      width: min(760px, 100%);
+      text-align: center;
+      padding: 0 6px;
+    }
+    .title h1 {
+      margin: 0 0 6px;
+      font-size: clamp(22px, 5.2vw, 36px);
+      letter-spacing: .6px;
+      text-shadow: 0 6px 18px rgba(0,0,0,.45);
+    }
+    .title p {
+      margin: 0;
+      font-size: clamp(14px, 3.6vw, 18px);
+      opacity: .95;
+      text-shadow: 0 6px 18px rgba(0,0,0,.45);
+    }
+    .wrap {
+      width: min(860px, 100%);
+      margin: -24px auto 18px;
+      padding: 0 16px 28px;
+    }
+    .card {
+      background: var(--card);
+      color: var(--text);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+      backdrop-filter: blur(6px);
+    }
+    .steps {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .pill {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(15,77,51,.10);
+      color: var(--green2);
+      font-weight: 650;
+      font-size: 14px;
+    }
+    .box {
+      background: rgba(16,32,24,.06);
+      border: 1px solid rgba(16,32,24,.10);
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+    textarea {
+      width: 100%;
+      min-height: 160px;
+      resize: vertical;
+      border: 1px solid rgba(16,32,24,.18);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 15px;
+      line-height: 1.35;
+      outline: none;
+      background: rgba(255,255,255,.75);
+    }
+    .btnrow {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    a.btn, button.btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      border: 0;
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-size: 16px;
+      font-weight: 750;
+      text-decoration: none;
+      cursor: pointer;
+      user-select: none;
+    }
+    .btn.copy { background: linear-gradient(180deg, var(--green), var(--green2)); color: white; }
+    .btn.go { background: linear-gradient(180deg, var(--blue), #17489a); color: white; }
+    .hint {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 8px;
+    }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      background: rgba(0,0,0,.78);
+      color: white;
+      padding: 10px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s ease, transform .2s ease;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(-6px);
+    }
+    .footer {
+      text-align: center;
+      margin-top: 14px;
+      color: rgba(255,255,255,.85);
+      font-size: 14px;
+      padding: 0 10px;
+    }
+    .footer b { color: white; }
+    @media (min-width: 720px) {
+      .btnrow { grid-template-columns: 1fr 1fr; }
+      textarea { min-height: 180px; }
+      .hero { min-height: 62vh; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="title">
+      <h1>¡Sigamos ayudando a proteger la Vega de Mestanza!</h1>
+      <p>2 pasos desde el móvil: copia el texto y pégalo en la consulta oficial.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <div class="steps">
+        <span class="pill">1) Copia el texto (botón o selección manual)</span>
+        <span class="pill">2) Abre la web oficial y pega el texto</span>
+      </div>
+
+      <div class="box">
+        <label for="texto" style="font-weight:750; color: var(--green2);">Texto para copiar</label>
+        <textarea id="texto" readonly>Se solicita que el paraje Vega Mestanza (Santa Águeda, Campanillas, MÁLAGA) sea clasificado en el nuevo POTA como Suelo Rústico Preservado, de conformidad con el artículo 14 de la Ley 7/2021 (LISTA), manteniendo un uso exclusivamente agrícola y de conservación debido a su condición de zona inundable. Es imperativo suprimir la calificación de 'zona de infraestructuras' recogida en el PGOU de 2011, dada su manifiesta incompatibilidad con los riesgos hidrológicos y los valores ambientales del sector. Cabe destacar que este enclave se encuentra en proceso de declaración como BIC y cuenta con el reconocimiento de Km 0 del Sur de Europa del Corredor Biológico Mundial, lo que acredita un valor ecológico y cultural excepcional que exige su protección integral.</textarea>
+
+        <div class="btnrow">
+          <button class="btn copy" id="copyBtn" type="button">📋 Copiar texto</button>
+          <a class="btn go" href="https://www.juntadeandalucia.es/organismos/fomentoarticulaciondelterritorioyvivienda/consultas.html" target="_blank" rel="noopener">🔗 Ir a la Junta</a>
+        </div>
+
+        <div class="hint">
+          Consejo: tras pulsar “Ir a la Junta”, mantén pulsado en el cuadro de la web y elige “Pegar”.
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      <b>Muchas gracias por tu colaboración</b> 🌳🌳🌳
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">Texto copiado ✅</div>
+
+  <script>
+    const btn = document.getElementById('copyBtn');
+    const ta = document.getElementById('texto');
+    const toast = document.getElementById('toast');
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 1600);
+    }
+
+    async function copyText() {
+      const text = ta.value;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          ta.removeAttribute('readonly');
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          document.execCommand('copy');
+          ta.setAttribute('readonly', 'readonly');
+          window.getSelection().removeAllRanges();
+        }
+        showToast('Texto copiado ✅');
+      } catch (e) {
+        showToast('No se pudo copiar. Selecciona y copia manualmente.');
+      }
+    }
+
+    btn.addEventListener('click', copyText);
+  </script>
+</body>
+</html>
